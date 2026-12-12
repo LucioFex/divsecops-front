@@ -368,7 +368,8 @@ function Checkout({ session }: { session: Session | null | undefined }) {
     // La preferencia de Mercado Pago la arma la Edge Function con el total de la base.
     const res = await supabase.functions.invoke('pagar', { body: { order_id: order.order_id } })
     const init = (res.data as { init_point?: string } | null)?.init_point
-    cartStore.clear()
+    // El carrito se vacía recién cuando el pedido figura pagado (si vuelve atrás, lo sigue teniendo).
+    setBusy(false)
     if (init && /^https:\/\/([a-z0-9-]+\.)*mercadopago\.com(\.ar)?\//.test(init)) location.assign(init)
     else go(`/pedidos?id=${order.order_id}`)
   }
@@ -433,7 +434,8 @@ function Orders({ session, highlight }: { session: Session | null | undefined; h
   const [checking, setChecking] = useState('')
   const verify = async (id: string) => {
     setChecking(id)
-    await supabase.functions.invoke('confirmar', { body: { order_id: id } })
+    const { data } = await supabase.functions.invoke('confirmar', { body: { order_id: id } })
+    if ((data as { status?: string } | null)?.status === 'paid') cartStore.clear()
     await load()
     setChecking('')
   }
