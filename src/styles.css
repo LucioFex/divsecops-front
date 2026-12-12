@@ -138,3 +138,20 @@ input:focus, textarea:focus { outline: none; border-color: var(--green); }
   .nav { gap: 12px; }
   .nav a { font-size: .85rem; }
 }
+
+.admin-h { margin-bottom: 18px; }
+.admin-h h1 { margin: 0; }
+.admin-tabs { width: 280px; margin: 0; }
+.admin-two { grid-template-columns: 1fr 420px; }
+.table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.table th { text-align: left; color: var(--ink2); font-weight: 600; padding: 8px; border-bottom: 1px solid var(--line); }
+.table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table tbody tr { cursor: pointer; }
+.table tbody tr:hover, .table tr.sel { background: var(--bg); }
+select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; }
+.thumb { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.check { display: flex; gap: 10px; align-items: start; }
+.check input { width: auto; margin-top: 5px; }
+.check small { display: block; }
+.editor { position: sticky; top: 96px; }
+@media (max-width: 820px) { .admin-two { grid-template-columns: 1fr; } .editor { position: static; } }

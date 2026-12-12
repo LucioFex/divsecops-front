@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import Admin from './Admin'
 import type { Session } from '@supabase/supabase-js'
 import {
   CATEGORIES, cartStore, friendly, go, imageUrl, isAdmin, money, quote, supabase,
@@ -17,7 +18,7 @@ export default function App() {
   else if (path === '/checkout') page = <Checkout session={session} />
   else if (path === '/pedidos') page = <Orders session={session} highlight={params.get('id')} />
   else if (path === '/cuenta') page = <Account session={session} />
-  else if (path === '/admin') page = isAdmin(session) ? <AdminHome /> : <NotFound />
+  else if (path === '/admin') page = isAdmin(session) ? <Admin /> : <NotFound />
   else page = <NotFound />
 
   return (
@@ -570,15 +571,6 @@ function Login({ session }: { session: Session | null | undefined }) {
           <button className="btn primary wide" disabled={busy}>{busy ? 'Un momento...' : tab === 'in' ? 'Ingresar' : 'Crear cuenta'}</button>
         </form>
       </div>
-    </section>
-  )
-}
-
-function AdminHome() {
-  return (
-    <section>
-      <h1>Admin</h1>
-      <p className="muted">El panel de productos y pedidos llega en la próxima versión.</p>
     </section>
   )
 }
