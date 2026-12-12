@@ -11,6 +11,7 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Entrada de Vite: en el build se reemplaza por el bundle, y scripts/sri.mjs le agrega integrity. -->
+    <script type="module" src="/src/main.tsx"></script> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -->
   </body>
 </html>
