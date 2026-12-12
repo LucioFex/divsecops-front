@@ -112,6 +112,7 @@ export function friendly(e: unknown): string {
   const m = (e as { message?: string })?.message ?? ''
   if (m.includes('address required')) return 'Completá tu dirección en Mi cuenta para poder comprar.'
   if (m.includes('out of stock')) return 'Se agotó un producto mientras comprabas. Revisá el carrito.'
+  if (m.includes('too many reservations')) return 'Hay demasiadas compras sin pagar desde tu conexión. Probá de nuevo en unos minutos.'
   if (m.includes('product unavailable')) return 'Un producto ya no está disponible. Revisá el carrito.'
   if (m.includes('invalid coupon')) return 'Ese cupón no es válido.'
   if (m.includes('invalid cart')) return 'Revisá las cantidades del carrito (de 1 a 10 por producto).'

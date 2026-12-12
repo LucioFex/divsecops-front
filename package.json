@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/sri.mjs",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:sri": "node scripts/sri.mjs --verificar"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
