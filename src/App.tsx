@@ -552,7 +552,7 @@ function Login({ session }: { session: Session | null | undefined }) {
     setBusy(false)
     if (r.error) {
       setError(tab === 'in' ? 'El mail o la contraseña no coinciden.'
-        : r.error.message.toLowerCase().includes('password') ? 'La contraseña tiene que tener 10 caracteres o más y no ser una conocida.'
+        : r.error.message.toLowerCase().includes('password') ? 'La contraseña necesita 10 caracteres o más, con mayúscula, minúscula, número y símbolo.'
         : 'No pudimos crear la cuenta con esos datos.')
     } else if (tab === 'up' && !r.data.session) {
       setError('Revisá tu mail para confirmar la cuenta.')
@@ -581,7 +581,7 @@ function Login({ session }: { session: Session | null | undefined }) {
                 autoComplete={tab === 'in' ? 'current-password' : 'new-password'} minLength={10} maxLength={72} required />
               <button type="button" className="btn ghost" onClick={() => setShow(!show)}>{show ? 'Ocultar' : 'Mostrar'}</button>
             </div>
-            {tab === 'up' && <small className="muted">10 caracteres o más</small>}
+            {tab === 'up' && <small className="muted">10 caracteres o más, con mayúscula, minúscula, número y símbolo</small>}
           </label>
           {error && <p className="error" role="alert">{error}</p>}
           <button className="btn primary wide" disabled={busy}>{busy ? 'Un momento...' : tab === 'in' ? 'Ingresar' : 'Crear cuenta'}</button>
