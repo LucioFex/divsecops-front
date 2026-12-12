@@ -6,9 +6,9 @@ Stack propuesto (se confirma a las 10:30): Vite + React + TypeScript, deploy en 
 
 ## Lo que ya está prendido
 - `.github/workflows/seguridad.yml`: gitleaks (secretos en todo el historial), Semgrep (React, TypeScript, secretos) y `npm audit` + `npm audit signatures` cuando exista el lockfile. Corre en cada push.
-- Dependabot para npm y para las Actions.
+- Dependabot para npm y para las Actions, con 7 días de espera antes de proponer una versión nueva.
 - Las Actions están fijadas por SHA, no por tag (defensa de supply chain: un tag se puede mover, un SHA no).
-- `.npmrc` con `save-exact=true`: cada dependencia queda en una versión exacta.
+- `.npmrc` con `save-exact=true` (cada dependencia en una versión exacta) y `min-release-age=7`: npm no instala versiones publicadas hace menos de 7 días, que es la ventana típica de un paquete comprometido. Necesita npm 11.10 o más nuevo: `npm i -g npm@latest` antes de arrancar.
 - `.gitignore` con `.env*` desde el primer commit.
 
 ## Reglas del repo
