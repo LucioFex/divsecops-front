@@ -58,8 +58,12 @@ function Header({ session, onCart }: { session: Session | null | undefined; onCa
 }
 
 function ProductImage({ p, big }: { p: Pick<Product, 'image_path' | 'name' | 'category'>; big?: boolean }) {
-  const [broken, setBroken] = useState(false)
-  const src = imageUrl(p.image_path)
+  // Primero la foto del catálogo inicial (viaja con el sitio), después la del bucket, después el placeholder.
+  const [step, setStep] = useState(0)
+  const local = p.image_path ? `${import.meta.env.BASE_URL}img/${encodeURIComponent(p.image_path)}` : null
+  const src = step === 0 ? local : step === 1 ? imageUrl(p.image_path) : null
+  const broken = false
+  const setBroken = () => setStep((s) => s + 1)
   if (!src || broken) {
     return (
       <div className={`ph ${big ? 'ph-big' : ''}`} aria-hidden="true">
@@ -67,7 +71,7 @@ function ProductImage({ p, big }: { p: Pick<Product, 'image_path' | 'name' | 'ca
       </div>
     )
   }
-  return <img className={`ph ${big ? 'ph-big' : ''}`} src={src} alt={p.name} loading="lazy" onError={() => setBroken(true)} />
+  return <img className={`ph ${big ? 'ph-big' : ''}`} src={src} alt={p.name} loading="lazy" onError={() => setBroken()} />
 }
 
 function Catalog({ params }: { params: URLSearchParams }) {
