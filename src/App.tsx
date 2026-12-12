@@ -4,6 +4,7 @@ import {
   CATEGORIES, cartStore, friendly, go, imageUrl, isAdmin, money, quote, supabase,
   useCart, useRoute, useSession, type Product, type Quote,
 } from './lib'
+import AdminHome from './Admin'
 
 export default function App() {
   const session = useSession()
@@ -570,15 +571,6 @@ function Login({ session }: { session: Session | null | undefined }) {
           <button className="btn primary wide" disabled={busy}>{busy ? 'Un momento...' : tab === 'in' ? 'Ingresar' : 'Crear cuenta'}</button>
         </form>
       </div>
-    </section>
-  )
-}
-
-function AdminHome() {
-  return (
-    <section>
-      <h1>Admin</h1>
-      <p className="muted">El panel de productos y pedidos llega en la próxima versión.</p>
     </section>
   )
 }
