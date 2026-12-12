@@ -430,7 +430,19 @@ function Orders({ session, highlight }: { session: Session | null | undefined; h
     .select('id,status,total_cents,discount_cents,coupon_code,ship_to,created_at,expires_at,order_items(name,quantity,unit_price_cents)')
     .order('created_at', { ascending: false }).limit(50)
     .then(({ data }) => setOrders((data as Order[]) ?? []))
-  useEffect(() => { if (session) load() }, [session])
+  const [checking, setChecking] = useState('')
+  const verify = async (id: string) => {
+    setChecking(id)
+    await supabase.functions.invoke('confirmar', { body: { order_id: id } })
+    await load()
+    setChecking('')
+  }
+  useEffect(() => {
+    if (!session) return
+    load()
+    // Vuelta de Mercado Pago: la URL no decide nada, se le pregunta al servidor.
+    if (highlight && /^[0-9a-f-]{36}$/i.test(highlight)) verify(highlight)
+  }, [session])
   return (
     <NeedLogin session={session}>
       <section>
@@ -453,7 +465,11 @@ function Orders({ session, highlight }: { session: Session | null | undefined; h
                 {o.coupon_code && <div className="row"><span className="mono">{o.coupon_code}</span><span className="ok">-{money(o.discount_cents)}</span></div>}
                 <div className="row"><span className="muted">{new Date(o.created_at).toLocaleString('es-AR')}</span><strong>{money(o.total_cents)}</strong></div>
                 <p className="muted small">Envío a {o.ship_to}</p>
-                {o.status === 'pending' && <button className="btn" onClick={load}>Verificar pago</button>}
+                {o.status === 'pending' && (
+                  <button className="btn" onClick={() => verify(o.id)} disabled={checking === o.id}>
+                    {checking === o.id ? 'Consultando a Mercado Pago...' : 'Verificar pago'}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
